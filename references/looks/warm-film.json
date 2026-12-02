@@ -1,0 +1,27 @@
+{
+  "name": "warm-film",
+  "mood": "nostalgic, romantic, slow to mid tempo, acoustic or soulful",
+  "grade": "warm-film",
+  "palette": {
+    "bg": "#0e0b08",
+    "text": "#f6efe4",
+    "accent": "#e8a04c"
+  },
+  "fonts": {
+    "display": "Playfair Display",
+    "lyric": "EB Garamond"
+  },
+  "display_weight": 700,
+  "lyric_weight": 600,
+  "lyric_size": 80,
+  "uppercase": false,
+  "letter_spacing": "0.01em",
+  "lyric_style": "rise-fade",
+  "feature_transition": "light-leak",
+  "overlays": [
+    "grain",
+    "vignette",
+    "letterbox"
+  ],
+  "beat_response": "accent-glow"
+}

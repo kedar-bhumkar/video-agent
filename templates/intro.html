@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Teko Intro"; src: url("media/teko.woff2") format("woff2"); font-weight: 600; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #card { position: absolute; inset: 0; background: #000; }
+      /* the mask covers the whole frame, so the grunge sits still while the type moves */
+      #stack {
+        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-family: "Teko Intro", sans-serif; font-weight: 600; text-transform: uppercase; line-height: 0.86;
+        -webkit-mask-image: url("media/distress.png"); mask-image: url("media/distress.png");
+        -webkit-mask-size: 1920px 1080px; mask-size: 1920px 1080px;
+      }
+      .line { position: relative; transform: skewX(-9deg); white-space: nowrap; }
+      #l1 { font-size: 230px; letter-spacing: 0.01em; color: {{RED}}; }
+      #l2 { font-size: 168px; letter-spacing: 0.02em; color: {{RED}}; margin-top: 6px; }
+      #l3 { font-size: 78px; letter-spacing: 0.06em; color: {{WHITE}}; margin-top: 18px; padding-left: 0.06em; }
+      #splat { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0; transform-origin: 50% 42%; }
+      #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="1920" data-height="1080">
+      <div id="card" class="clip" data-start="0" data-duration="{{DURATION}}" data-track-index="0">
+        <img id="splat" src="media/splatter.png" alt="" />
+        <div id="stack">
+          <div class="line" id="l1">{{LINE1}}</div>
+          <div class="line" id="l2">{{LINE2}}</div>
+          <div class="line" id="l3">{{LINE3}}</div>
+        </div>
+        <div id="fade"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const D = {{DURATION}};
+      const tl = gsap.timeline({ paused: true });
+      // slam: each line drops in from oversized and blurred, then the frame jolts
+      const slam = function (id, t, from) {
+        tl.fromTo(id, { opacity: 0, scale: from, filter: "blur(14px)" },
+                      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "power4.out", immediateRender: false }, t);
+      };
+      gsap.set(["#l1", "#l2", "#l3"], { opacity: 0 });
+      slam("#l1", 0.2, 1.45);
+      [[0.5, 9, -4], [0.55, -7, 3], [0.6, 4, -1], [0.65, 0, 0]].forEach(function (s) { tl.set("#stack", { x: s[1], y: s[2] }, s[0]); });
+      tl.fromTo("#splat", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.46);
+      tl.to("#splat", { scale: 1.035, duration: D - 0.8, ease: "none" }, 0.74);
+      slam("#l2", 0.72, 1.35);
+      tl.fromTo("#l3", { opacity: 0, y: 26, scale: 1.18 },
+                       { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, 1.15);
+      tl.fromTo("#stack", { scale: 1 }, { scale: 1.035, duration: D - 0.6, ease: "none", immediateRender: false }, 0.6);
+      // out: a two-step flicker, then black so the cut to the title card is clean
+      tl.set("#fade", { opacity: 0.55 }, D - 0.62);
+      tl.set("#fade", { opacity: 0.1 }, D - 0.56);
+      tl.to("#fade", { opacity: 1, duration: 0.42, ease: "power2.in" }, D - 0.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

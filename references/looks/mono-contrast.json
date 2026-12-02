@@ -1,0 +1,26 @@
+{
+  "name": "mono-contrast",
+  "mood": "dramatic, serious, rock or hip-hop, stark and graphic",
+  "grade": "mono-contrast",
+  "palette": {
+    "bg": "#000000",
+    "text": "#ffffff",
+    "accent": "#ff3b30"
+  },
+  "fonts": {
+    "display": "Bebas Neue",
+    "lyric": "Oswald"
+  },
+  "display_weight": 400,
+  "lyric_weight": 600,
+  "lyric_size": 72,
+  "uppercase": true,
+  "letter_spacing": "0.06em",
+  "lyric_style": "mask-reveal",
+  "feature_transition": "glitch-split",
+  "overlays": [
+    "grain",
+    "letterbox"
+  ],
+  "beat_response": "accent-line"
+}

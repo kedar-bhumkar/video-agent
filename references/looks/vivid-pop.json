@@ -1,0 +1,25 @@
+{
+  "name": "vivid-pop",
+  "mood": "upbeat, dance, pop, bright and energetic, fast tempo",
+  "grade": "vivid-pop",
+  "palette": {
+    "bg": "#12041f",
+    "text": "#ffffff",
+    "accent": "#ffd60a"
+  },
+  "fonts": {
+    "display": "Outfit",
+    "lyric": "Poppins"
+  },
+  "display_weight": 900,
+  "lyric_weight": 800,
+  "lyric_size": 78,
+  "uppercase": true,
+  "letter_spacing": "0.01em",
+  "lyric_style": "word-stagger",
+  "feature_transition": "zoom-through",
+  "overlays": [
+    "vignette"
+  ],
+  "beat_response": "accent-glow"
+}

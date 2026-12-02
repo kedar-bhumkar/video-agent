@@ -1,0 +1,26 @@
+{
+  "name": "cool-night",
+  "mood": "moody, electronic, late-night, mid tempo, atmospheric",
+  "grade": "cool-night",
+  "palette": {
+    "bg": "#070b14",
+    "text": "#e9f1ff",
+    "accent": "#5ad1ff"
+  },
+  "fonts": {
+    "display": "Montserrat",
+    "lyric": "Nunito"
+  },
+  "display_weight": 800,
+  "lyric_weight": 600,
+  "lyric_size": 66,
+  "uppercase": false,
+  "letter_spacing": "0.02em",
+  "lyric_style": "slide-blur",
+  "feature_transition": "whip-blur",
+  "overlays": [
+    "grain",
+    "vignette"
+  ],
+  "beat_response": "accent-line"
+}

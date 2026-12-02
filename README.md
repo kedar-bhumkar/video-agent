@@ -8,6 +8,12 @@ to the singing.
 
 ## ⚡ Quickstart
 
+> **You supply your own song and lyrics.** Every run needs three inputs: a YouTube link
+> (used for footage only), **your song file** (`.mp3`, `.wav`, `.m4a`, given as a local path
+> or a direct download link) and **your lyrics file**. The song is the only audio in the
+> video, and the cuts, lyric timing and waveform all follow it. This repo contains no
+> audio. See [`examples/`](examples) for a sample lyrics file.
+
 ```bash
 # 1. Install the skill (the folder name must be music-video)
 git clone https://github.com/kedar-bhumkar/video-agent.git ~/.claude/skills/music-video
@@ -479,6 +485,7 @@ python -m pytest                   # also the slow tests (need npx hyperframes a
 │   ├── render-notes.md      # render times, disk space, section fallback
 │   └── looks/*.json         # the four looks
 ├── assets/intro/            # Teko font (SIL OFL 1.1) for the intro card
+├── examples/                # sample lyrics.txt + input guide (no audio)
 └── tests/                   # pytest suite
 ```
 
